@@ -342,9 +342,15 @@ footer a{color:var(--muted);text-decoration:none}
     relevel();
   });
 
+  // Deep links for ads and sharing: ?f=528, ?f=200&b=10 (binaural), ?w=square
   const f0 = parseFloat(qs.get('f'));
   const w0 = qs.get('w');
-  addLayer({ f: isFinite(f0) ? clamp(f0, MIN, MAX) : 440, w: ['sine', 'square', 'triangle', 'sawtooth'].includes(w0) ? w0 : 'sine' });
+  const b0 = parseFloat(qs.get('b'));
+  addLayer({
+    f: isFinite(f0) ? clamp(f0, MIN, MAX) : 440,
+    w: ['sine', 'square', 'triangle', 'sawtooth'].includes(w0) ? w0 : 'sine',
+    ...(isFinite(b0) ? { bin: true, beat: clamp(b0, .5, 40) } : {}),
+  });
 
   // ---- Oscilloscope
   const cv = document.getElementById('scope'), g2 = cv.getContext('2d');

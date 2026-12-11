@@ -1,7 +1,374 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Frequency Generator</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="https://frequencytonegenerator.com/start/">
-<script>location.replace('/start/' + location.search + location.hash)</script>
-<meta http-equiv="refresh" content="0;url=/start/">
-</head><body><a href="/start/">Frequency Generator</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Online Frequency Generator – Free Tone Generator (1–20,000 Hz)</title>
+<meta name="description" content="Free online frequency and tone generator. Play any frequency from 1 to 20,000 Hz, layer several tones at once, and make binaural beats. Works in your browser.">
+<link rel="canonical" href="https://frequencytonegenerator.com/">
+<meta name="theme-color" content="#000000">
+<meta name="apple-itunes-app" content="app-id=6758517414">
+<style>
+:root{
+  --ink:#000;--surface:#0a0a0a;--paper:#fff;--muted:rgba(255,255,255,.5);--faint:rgba(255,255,255,.3);
+  --hair:rgba(255,255,255,.08);--hair-strong:rgba(255,255,255,.16);
+  --accent:rgb(204 139 242);--accent-soft:color-mix(in srgb,var(--accent) 14%,transparent);
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--paper);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.brand{font-weight:600;font-size:15px;letter-spacing:.01em;text-decoration:none}
+.brand span{color:var(--accent)}
+.hdr-link{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--hair-strong);padding:7px 12px;border-radius:999px}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.sub{color:var(--muted);font-size:16px;line-height:1.45;margin-top:12px;max-width:560px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:22px;padding:20px;margin-top:28px}
+canvas{display:block;width:100%;height:110px;border-radius:14px;background:#050505;border:1px solid var(--hair)}
+.transport{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.play{appearance:none;border:0;cursor:pointer;background:var(--accent);color:#000;font:600 16px var(--ui);padding:14px 26px;border-radius:999px;min-width:120px;transition:transform .2s var(--ease)}
+.play:active{transform:scale(.97)}
+.play.on{background:var(--paper)}
+.master{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;color:var(--muted);font-size:13px}
+.layer{border-top:1px solid var(--hair);padding:18px 0 4px;margin-top:18px}
+.layer:first-of-type{border-top:0;margin-top:8px;padding-top:6px}
+.lrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lname{font:600 11px var(--mono);letter-spacing:.12em;color:var(--faint);text-transform:uppercase;flex:1}
+.hz{display:flex;align-items:baseline;gap:6px}
+.hz input{width:150px;background:transparent;border:0;border-bottom:1px solid var(--hair-strong);color:var(--paper);font:600 40px var(--mono);letter-spacing:-.02em;padding:2px 0;outline:none}
+.hz input:focus{border-bottom-color:var(--accent)}
+.hz span{color:var(--muted);font:500 16px var(--mono)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.btn{appearance:none;cursor:pointer;background:transparent;color:var(--paper);border:1px solid var(--hair-strong);border-radius:10px;font:500 13px var(--mono);padding:8px 10px;min-width:44px}
+.btn:hover{border-color:var(--faint)}
+.btn.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.x{border:0;color:var(--faint);font-size:18px;min-width:32px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--hair-strong);border-radius:3px}
+input[type=range]::-moz-range-track{height:3px;background:var(--hair-strong);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--paper);margin-top:-8.5px;border:0}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:0}
+.small{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.hz input{font-size:34px;width:130px}}
+.lab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:2px}
+.lab b{font:500 12px var(--mono);color:var(--paper)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--accent);width:16px;height:16px}
+.add{margin-top:18px;width:100%;padding:12px;border-style:dashed;font-family:var(--ui)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{appearance:none;cursor:pointer;background:transparent;color:var(--paper);border:1px solid var(--hair-strong);border-radius:999px;font:500 13px var(--ui);padding:8px 13px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.warn{margin-top:14px;font-size:12px;color:var(--faint);line-height:1.5}
+.cta{margin-top:40px;border:1px solid var(--hair-strong);border-radius:22px;padding:24px;background:linear-gradient(160deg,var(--accent-soft),transparent 60%)}
+.cta h2{font-family:var(--display);font-size:24px;letter-spacing:-.01em}
+.cta p{color:var(--muted);margin-top:8px;line-height:1.5;font-size:15px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.primary{display:inline-block;text-decoration:none;background:var(--paper);color:#000;font:600 15px var(--ui);padding:13px 20px;border-radius:999px}
+.store{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--hair-strong);padding:12px 18px;border-radius:999px;font:600 15px var(--ui)}
+.store svg{width:18px;height:18px;fill:currentColor}
+.faq{margin-top:44px}
+.faq h2{font-family:var(--display);font-size:22px;margin-bottom:8px}
+details{border-top:1px solid var(--hair);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);margin-top:8px;line-height:1.55;font-size:14px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--hair);display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+footer a{color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">Frequency <span>Generator</span></a>
+    <a class="hdr-link" href="/start/?src=tool-header" data-track="funnel_click">Build your sound →</a>
+  </header>
+
+  <h1>Online Frequency Generator</h1>
+  <p class="sub">Play any frequency from 1 to 20,000&nbsp;Hz, right in your browser. Layer several tones at once, or turn one into a binaural beat. Free, no sign-up.</p>
+
+  <section class="card" aria-label="Tone generator">
+    <canvas id="scope" width="1440" height="220" aria-hidden="true"></canvas>
+    <div class="transport">
+      <button class="play" id="play" aria-pressed="false">▶ Play</button>
+      <label class="master">Volume
+        <input type="range" id="master" min="0" max="100" value="35" aria-label="Master volume">
+      </label>
+    </div>
+    <div id="layers"></div>
+    <button class="btn add" id="add">+ Add a frequency</button>
+    <div class="presets" aria-label="Presets">
+      <button class="chip" data-p="440">440 Hz · A4</button>
+      <button class="chip" data-p="432">432 Hz</button>
+      <button class="chip" data-p="528">528 Hz</button>
+      <button class="chip" data-p="100">100 Hz</button>
+      <button class="chip" data-p="1000">1,000 Hz</button>
+      <button class="chip" data-p="40">40 Hz</button>
+      <button class="chip" data-p="bin">200 Hz + 10 Hz binaural</button>
+    </div>
+    <p class="warn">Start quiet and raise the volume slowly. Very low and very high frequencies can harm hearing and small speakers. Binaural beats need headphones. No sound on iPhone? Switch off Silent mode.</p>
+  </section>
+
+  <section class="cta">
+    <h2>Go further than a single tone</h2>
+    <p>Answer a few questions and build a layered sound with effects — chorus, flanger, delay, filter, LFO — that takes shape on screen as you listen. Then keep it in the Frequency &amp; Tone Generator app for iPhone and Mac.</p>
+    <div class="cta-row">
+      <a class="primary" href="/start/?src=tool" data-track="funnel_click">Build my sound — 2 min</a>
+      <a class="store" id="store" href="https://apps.apple.com/app/apple-store/id6758517414?pt=127917372&amp;ct=web-tool&amp;mt=8" data-track="install_click" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.23z"/></svg>
+        Get the iPhone &amp; Mac app
+      </a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is this tone generator free?</summary><p>Yes. The online generator is free and needs no account. It runs entirely in your browser with the Web Audio API; nothing is uploaded.</p></details>
+    <details><summary>Can I play several frequencies at the same time?</summary><p>Yes. Add up to 8 frequencies, each with its own waveform and volume. They play together, so you can build chords, beats between close tones, or a full layered sound.</p></details>
+    <details><summary>What is a binaural beat?</summary><p>Two slightly different frequencies, one in each ear. Tick “Binaural” on a layer and set the difference (for example 200 Hz with a 10 Hz beat plays 195 Hz left and 205 Hz right). Use headphones, otherwise the two tones mix in the air.</p></details>
+    <details><summary>Which waveform should I pick?</summary><p>Sine is a pure tone with no harmonics. Square, triangle and sawtooth add harmonics and sound brighter and buzzier. For hearing tests and tuning, use sine.</p></details>
+    <details><summary>What does the app add?</summary><p>Frequency &amp; Tone Generator for iPhone and Mac layers tones, binaural beats and sound textures with real-time effects, saves your sounds as programs, and keeps playing in the background. The colored noises are free.</p></details>
+  </section>
+
+  <footer>
+    <span>© Frequency Generator</span>
+    <a href="https://kymaapp.com/privacy">Privacy</a>
+    <a href="https://kymaapp.com/terms">Terms</a>
+    <a href="mailto:hello@frequencytonegenerator.com">hello@frequencytonegenerator.com</a>
+  </footer>
+</div>
+
+<template id="tpl">
+  <div class="layer">
+    <div class="lrow">
+      <span class="lname">Frequency 1</span>
+      <button class="btn x" data-a="rm" aria-label="Remove">×</button>
+    </div>
+    <div class="lrow" style="margin-top:6px">
+      <label class="hz"><input data-k="f" type="number" inputmode="decimal" min="1" max="20000" step="any" aria-label="Frequency in hertz"><span>Hz</span></label>
+      <div class="steps">
+        <button class="btn" data-a="div2">÷2</button><button class="btn" data-a="-10">−10</button><button class="btn" data-a="-1">−1</button>
+        <button class="btn" data-a="+1">+1</button><button class="btn" data-a="+10">+10</button><button class="btn" data-a="mul2">×2</button>
+      </div>
+    </div>
+    <input data-k="slider" type="range" min="0" max="1000" aria-label="Frequency slider (logarithmic)">
+    <div class="grid2">
+      <div>
+        <div class="lab">Waveform</div>
+        <div class="steps" data-k="waves">
+          <button class="btn" data-w="sine">Sine</button><button class="btn" data-w="square">Square</button><button class="btn" data-w="triangle">Triangle</button><button class="btn" data-w="sawtooth">Saw</button>
+        </div>
+      </div>
+      <div>
+        <div class="lab">Layer volume <b data-k="volv">80%</b></div>
+        <input data-k="vol" type="range" min="0" max="100" aria-label="Layer volume">
+      </div>
+    </div>
+    <div class="lrow" style="margin-top:8px">
+      <label class="toggle"><input data-k="bin" type="checkbox"> Binaural</label>
+      <span class="small" data-k="binbox" hidden>beat <input data-k="beat" type="number" min="0.5" max="40" step="0.5" style="width:60px;background:transparent;border:0;border-bottom:1px solid var(--hair-strong);color:var(--paper);font:500 13px var(--mono)"> Hz · <span data-k="lr"></span></span>
+    </div>
+  </div>
+</template>
+
+<script>
+(() => {
+  'use strict';
+  const MIN = 1, MAX = 20000, MAX_LAYERS = 8;
+  const qs = new URLSearchParams(location.search);
+
+  // ---- Ads measurement: loads Google's tag ONLY for visitors who came from a
+  // Google ad (click id in the URL), never for organic visitors. Empty = off.
+  const GADS_ID = '';            // e.g. 'AW-123456789'
+  const CONV = { install_click: '', funnel_click: '' }; // conversion labels
+  const fromAd = ['gclid', 'gbraid', 'wbraid'].some(k => qs.has(k)) || sessionStorage.getItem('fg_ad') === '1';
+  if (fromAd) sessionStorage.setItem('fg_ad', '1');
+  if (GADS_ID && fromAd) {
+    const s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GADS_ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GADS_ID);
+  }
+  function track(name) {
+    if (window.gtag && GADS_ID && CONV[name]) gtag('event', 'conversion', { send_to: GADS_ID + '/' + CONV[name] });
+  }
+  // Keep the ad click id when moving to the funnel.
+  document.querySelectorAll('[data-track]').forEach(a => {
+    a.addEventListener('click', () => track(a.dataset.track));
+    if (a.getAttribute('href').startsWith('/start/')) {
+      const u = new URL(a.href); for (const k of ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_campaign', 'utm_term']) if (qs.has(k)) u.searchParams.set(k, qs.get(k));
+      a.href = u.pathname + u.search;
+    }
+  });
+
+  // ---- Audio
+  let ctx = null, master = null, analyser = null, playing = false;
+  const layers = [];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const toSlider = f => Math.round(Math.log(f / MIN) / Math.log(MAX / MIN) * 1000);
+  const fromSlider = s => MIN * Math.pow(MAX / MIN, s / 1000);
+  const fmt = f => (f >= 100 ? Math.round(f * 10) / 10 : Math.round(f * 100) / 100);
+
+  function ensureCtx() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0;
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -6; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = .003; limiter.release.value = .1;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+    master.connect(limiter); limiter.connect(analyser); analyser.connect(ctx.destination);
+  }
+  const masterLevel = () => Math.pow(+document.getElementById('master').value / 100, 2) * .9;
+
+  function build(L) {
+    teardown(L);
+    const g = ctx.createGain(); g.gain.value = L.vol / 100 / Math.max(1, Math.sqrt(layers.length));
+    g.connect(master); L.gain = g;
+    if (L.bin) {
+      const merger = ctx.createChannelMerger(2);
+      const l = ctx.createOscillator(), r = ctx.createOscillator();
+      l.type = r.type = 'sine';
+      l.frequency.value = Math.max(MIN, L.f - L.beat / 2); r.frequency.value = L.f + L.beat / 2;
+      l.connect(merger, 0, 0); r.connect(merger, 0, 1); merger.connect(g);
+      l.start(); r.start(); L.oscs = [l, r];
+    } else {
+      const o = ctx.createOscillator(); o.type = L.w; o.frequency.value = L.f; o.connect(g); o.start(); L.oscs = [o];
+    }
+  }
+  function teardown(L) {
+    (L.oscs || []).forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
+    if (L.gain) L.gain.disconnect();
+    L.oscs = null; L.gain = null;
+  }
+  function retune(L) {
+    if (!playing || !L.oscs) return;
+    const t = ctx.currentTime;
+    if (L.bin) {
+      L.oscs[0].frequency.setTargetAtTime(Math.max(MIN, L.f - L.beat / 2), t, .015);
+      L.oscs[1].frequency.setTargetAtTime(L.f + L.beat / 2, t, .015);
+    } else {
+      L.oscs[0].frequency.setTargetAtTime(L.f, t, .015);
+    }
+  }
+  function relevel() {
+    if (!playing) return;
+    const t = ctx.currentTime, n = Math.max(1, Math.sqrt(layers.length));
+    layers.forEach(L => L.gain && L.gain.gain.setTargetAtTime(L.vol / 100 / n, t, .02));
+    master.gain.setTargetAtTime(masterLevel(), t, .03);
+  }
+  async function start() {
+    ensureCtx(); await ctx.resume();
+    layers.forEach(build);
+    playing = true;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(0, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(masterLevel(), ctx.currentTime + .04);
+    setPlayUI();
+  }
+  function stop() {
+    if (!ctx) return;
+    playing = false;
+    const t = ctx.currentTime;
+    master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + .04);
+    setTimeout(() => { if (!playing) layers.forEach(teardown); }, 80);
+    setPlayUI();
+  }
+  const playBtn = document.getElementById('play');
+  function setPlayUI() {
+    playBtn.textContent = playing ? '■ Stop' : '▶ Play';
+    playBtn.classList.toggle('on', playing); playBtn.setAttribute('aria-pressed', String(playing));
+  }
+  playBtn.onclick = () => (playing ? stop() : start());
+  document.getElementById('master').oninput = relevel;
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); playBtn.click(); }
+  });
+
+  // ---- Layers UI
+  const host = document.getElementById('layers'), tpl = document.getElementById('tpl');
+  function addLayer(opts = {}) {
+    if (layers.length >= MAX_LAYERS) return;
+    const L = { f: 440, w: 'sine', vol: 80, bin: false, beat: 10, ...opts };
+    L.el = tpl.content.firstElementChild.cloneNode(true);
+    const $ = k => L.el.querySelector('[data-k="' + k + '"]');
+    L.render = () => {
+      $('f').value = fmt(L.f); $('slider').value = toSlider(L.f);
+      $('vol').value = L.vol; $('volv').textContent = L.vol + '%';
+      $('bin').checked = L.bin; $('binbox').hidden = !L.bin; $('beat').value = L.beat;
+      $('lr').textContent = fmt(Math.max(MIN, L.f - L.beat / 2)) + ' L / ' + fmt(L.f + L.beat / 2) + ' R';
+      L.el.querySelectorAll('[data-w]').forEach(b => { b.classList.toggle('sel', !L.bin && b.dataset.w === L.w); b.disabled = L.bin; b.style.opacity = L.bin ? .35 : 1; });
+    };
+    const setF = f => { if (!isFinite(f)) return; L.f = clamp(f, MIN, MAX); L.render(); retune(L); };
+    $('f').addEventListener('change', e => setF(parseFloat(e.target.value)));
+    $('slider').addEventListener('input', e => setF(fromSlider(+e.target.value)));
+    L.el.querySelectorAll('.steps [data-a]').forEach(b => b.onclick = () => {
+      const a = b.dataset.a; setF(a === 'mul2' ? L.f * 2 : a === 'div2' ? L.f / 2 : L.f + parseFloat(a));
+    });
+    L.el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { L.w = b.dataset.w; L.render(); if (playing) build(L); });
+    $('vol').addEventListener('input', e => { L.vol = +e.target.value; L.render(); relevel(); });
+    $('bin').addEventListener('change', e => { L.bin = e.target.checked; L.render(); if (playing) build(L); relevel(); });
+    $('beat').addEventListener('change', e => { L.beat = clamp(parseFloat(e.target.value) || 10, .5, 40); L.render(); retune(L); });
+    L.el.querySelector('[data-a="rm"]').onclick = () => removeLayer(L);
+    layers.push(L); host.appendChild(L.el); L.render(); relabel();
+    if (playing) { build(L); relevel(); }
+    return L;
+  }
+  function removeLayer(L) {
+    if (layers.length === 1) return;
+    teardown(L); L.el.remove(); layers.splice(layers.indexOf(L), 1); relabel(); relevel();
+  }
+  function relabel() {
+    layers.forEach((L, i) => {
+      L.el.querySelector('.lname').textContent = 'Frequency ' + (i + 1);
+      L.el.querySelector('[data-a="rm"]').style.visibility = layers.length > 1 ? 'visible' : 'hidden';
+    });
+    document.getElementById('add').style.display = layers.length >= MAX_LAYERS ? 'none' : '';
+  }
+  document.getElementById('add').onclick = () => {
+    const last = layers[layers.length - 1];
+    addLayer({ f: clamp(Math.round(last.f * 1.5 * 100) / 100, MIN, MAX), vol: 70 });
+  };
+  document.querySelectorAll('[data-p]').forEach(c => c.onclick = () => {
+    const L = layers[0];
+    if (c.dataset.p === 'bin') { L.f = 200; L.bin = true; L.beat = 10; }
+    else { L.f = +c.dataset.p; L.bin = false; }
+    L.render(); if (playing) build(L); else start();
+    relevel();
+  });
+
+  const f0 = parseFloat(qs.get('f'));
+  const w0 = qs.get('w');
+  addLayer({ f: isFinite(f0) ? clamp(f0, MIN, MAX) : 440, w: ['sine', 'square', 'triangle', 'sawtooth'].includes(w0) ? w0 : 'sine' });
+
+  // ---- Oscilloscope
+  const cv = document.getElementById('scope'), g2 = cv.getContext('2d');
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#cc8bf2';
+  let buf = null;
+  (function draw() {
+    requestAnimationFrame(draw);
+    const W = cv.width, H = cv.height;
+    g2.clearRect(0, 0, W, H);
+    g2.strokeStyle = 'rgba(255,255,255,.08)'; g2.lineWidth = 2;
+    g2.beginPath(); g2.moveTo(0, H / 2); g2.lineTo(W, H / 2); g2.stroke();
+    if (!analyser || !playing) return;
+    if (!buf) buf = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buf);
+    let s = 0; for (let i = 1; i < buf.length / 2; i++) if (buf[i - 1] < 0 && buf[i] >= 0) { s = i; break; }
+    g2.strokeStyle = accent; g2.lineWidth = 3; g2.beginPath();
+    const n = Math.min(buf.length - s, 1024);
+    for (let i = 0; i < n; i++) {
+      const x = i / (n - 1) * W, y = H / 2 - buf[s + i] * H * .42 / Math.max(.05, masterLevel());
+      i ? g2.lineTo(x, y) : g2.moveTo(x, y);
+    }
+    g2.stroke();
+  })();
+})();
+</script>
+</body>
+</html>

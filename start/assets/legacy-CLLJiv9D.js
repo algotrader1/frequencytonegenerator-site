@@ -1,0 +1,1 @@
+import{K as e}from"./AppStoreBadge-CbBO4STm.js";e();

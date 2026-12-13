@@ -1,1 +1,0 @@
-import{K as e}from"./AppStoreBadge-CrSu61sn.js";e();

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Sine vs Square Wave Sound: Spectra and a Listening Test</title>
+<meta name="description" content="Sine vs square wave sound, shown with computed spectra of one 220 Hz tone: why a square sounds hollow and louder, plus triangle, saw and a filter trick.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/">
+<link rel="icon" href="/assets/img/app-icon.jpg">
+<link rel="apple-touch-icon" href="/assets/img/app-icon.jpg">
+<link rel="stylesheet" href="/assets/site.css?v=66a8f603a8">
+<meta property="og:site_name" content="Frequency Generator">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sine vs Square Wave Sound: What You Hear and Why">
+<meta property="og:description" content="Sine vs square wave sound, shown with computed spectra of one 220 Hz tone: why a square sounds hollow and louder, plus triangle, saw and a filter trick.">
+<meta property="og:url" content="https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/">
+<meta property="og:image" content="https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Computed illustration: sine, triangle, square and sawtooth waveforms of a 220 Hz tone on black, each next to its harmonic spectrum drawn as purple bars">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sine vs Square Wave Sound: What You Hear and Why">
+<meta name="twitter:description" content="Sine vs square wave sound, shown with computed spectra of one 220 Hz tone: why a square sounds hollow and louder, plus triangle, saw and a filter trick.">
+<meta name="twitter:image" content="https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/hero.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/#article","headline":"Sine vs Square Wave Sound: What You Hear and Why","description":"Sine vs square wave sound, shown with computed spectra of one 220 Hz tone: why a square sounds hollow and louder, plus triangle, saw and a filter trick.","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"Oscar Berger","url":"https://apps.apple.com/us/app/frequency-tone-generator/id6758517414","jobTitle":"Developer of Frequency Generator"},"publisher":{"@id":"https://frequencytonegenerator.com/#organization"},"mainEntityOfPage":"https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/","image":["https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/hero.jpg"],"inLanguage":"en","keywords":"sine vs square wave sound","wordCount":2156,"isPartOf":{"@id":"https://frequencytonegenerator.com/blog/#blog"},"citation":[{"@type":"CreativeWork","name":"Square wave (waveform), Wikipedia","url":"https://en.wikipedia.org/wiki/Square_wave_(waveform)"},{"@type":"CreativeWork","name":"Triangle wave, Wikipedia","url":"https://en.wikipedia.org/wiki/Triangle_wave"},{"@type":"CreativeWork","name":"Sawtooth wave, Wikipedia","url":"https://en.wikipedia.org/wiki/Sawtooth_wave"},{"@type":"CreativeWork","name":"Pulse wave, Wikipedia","url":"https://en.wikipedia.org/wiki/Pulse_wave"},{"@type":"CreativeWork","name":"Root mean square (RMS of common waveforms), Wikipedia","url":"https://en.wikipedia.org/wiki/Root_mean_square"},{"@type":"CreativeWork","name":"Equal-loudness contour (ISO 226:2023), Wikipedia","url":"https://en.wikipedia.org/wiki/Equal-loudness_contour"},{"@type":"CreativeWork","name":"Hearing range, Wikipedia","url":"https://en.wikipedia.org/wiki/Hearing_range"},{"@type":"CreativeWork","name":"Aliasing, Wikipedia","url":"https://en.wikipedia.org/wiki/Aliasing"},{"@type":"CreativeWork","name":"Fourier series, Wikipedia","url":"https://en.wikipedia.org/wiki/Fourier_series"},{"@type":"CreativeWork","name":"Tuning fork, Wikipedia","url":"https://en.wikipedia.org/wiki/Tuning_fork"},{"@type":"CreativeWork","name":"Subtractive synthesis, Wikipedia","url":"https://en.wikipedia.org/wiki/Subtractive_synthesis"},{"@type":"CreativeWork","name":"Clarinet acoustics: an introduction, UNSW Music Acoustics","url":"https://newt.phys.unsw.edu.au/jw/clarinetacoustics.html"},{"@type":"CreativeWork","name":"APU (NES audio processing unit), NESdev Wiki","url":"https://www.nesdev.org/wiki/APU"},{"@type":"CreativeWork","name":"Gelato Audio, Synth Waveforms Explained","url":"https://gelatoaudio.com/learn/synth-waveforms/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://frequencytonegenerator.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://frequencytonegenerator.com/blog/"},{"@type":"ListItem","position":3,"name":"Sine vs Square Wave Sound: What You Hear and Why","item":"https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/"}]},{"@type":"Organization","@id":"https://frequencytonegenerator.com/#organization","name":"Frequency Generator","url":"https://frequencytonegenerator.com/","logo":{"@type":"ImageObject","url":"https://frequencytonegenerator.com/assets/img/app-icon.jpg","width":240,"height":240}},{"@type":"FAQPage","@id":"https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/#faq","mainEntity":[{"@type":"Question","name":"Are all sounds made of sine waves?","acceptedAnswer":{"@type":"Answer","text":"Only in a mathematical sense. Any steady, repeating sound can be described as a sum of sine waves at whole-number multiples of its pitch. That's what a Fourier series does. Acoustic instruments also add noise, attack sounds and harmonics that change over time, and noise has no single pitch at all. So the sine model works best for sustained tones."}},{"@type":"Question","name":"Do square sound waves exist in nature?","acceptedAnswer":{"@type":"Answer","text":"Perfect squares don't, but the clarinet's low register comes close in one way. The reed nearly closes one end of the tube, so the tube favors odd harmonics. The 1st and 3rd are strong; the 2nd and 4th are weak. That odd-harmonic pattern is why the clarinet is the usual comparison for a square wave."}},{"@type":"Question","name":"Is a sawtooth or a square wave brighter?","acceptedAnswer":{"@type":"Answer","text":"The sawtooth. Both have harmonics that fall off at 1/n. The sawtooth keeps the even ones too, so it has about twice as many in any range, with no gaps. Under a low-pass filter, the square gets closer to a sine. Its first harmonic above the pitch is the 3rd, while the sawtooth's is the 2nd."}},{"@type":"Question","name":"What is a waveform in sound?","acceptedAnswer":{"@type":"Answer","text":"A waveform is the shape of a sound's pressure, or its electrical signal, plotted against time over one cycle. The shape decides which harmonics are present and how strong they are, so it sets the timbre. The number of cycles per second sets the pitch. Two waveforms at the same frequency play the same note with a different color."}},{"@type":"Question","name":"Which pitch is best for comparing waveforms?","acceptedAnswer":{"@type":"Answer","text":"Something between 110 and 440 Hz. At 220 Hz, a square still has 45 odd components below 20,000 Hz, so you hear its full character. Above about 6,700 Hz, a square's 3rd harmonic passes 20,000 Hz, so in theory it sounds like a sine. Very low pitches are harder too, since the ear loses sensitivity fast below 100 Hz."}}]}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="logo" href="/" aria-label="Frequency Generator, home">FREQUENCY GENERATOR</a>
+  <nav class="nav" aria-label="Main"><a href="/blog/" aria-current="page">Blog</a><a href="/start/">Build a sound</a></nav>
+</header>
+
+<main id="main" class="page">
+<article class="article">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Sine vs Square Wave Sound: What You Hear and Why</li></ol></nav>
+  <h1>Sine vs Square Wave Sound: What You Hear and Why</h1>
+  <p class="byline"><span>By Oscar Berger</span><span>Published <time datetime="2026-12-27">December 27, 2026</time></span><span>9 min read</span></p>
+  <figure class="hero-img"><img src="/blog/sine-vs-square-wave-sound/hero.jpg" width="1200" height="630" alt="Computed illustration: sine, triangle, square and sawtooth waveforms of a 220 Hz tone on black, each next to its harmonic spectrum drawn as purple bars" fetchpriority="high" decoding="async"></figure>
+  <div class="prose">
+<p>Search "sine vs square wave" and you'll mostly get power inverters. This page is about sine vs square wave sound, and why the same note can sound pure in one shape and buzzy in another.</p>
+<p>I build Frequency Generator, an iPhone app that can switch a tone between these shapes. Many explanations stop at adjectives like "hollow" and "buzzy." This one draws a single 220 Hz tone four ways, so you can see every harmonic before you hear it. It also shows why a square comes out about 3 dB louder than a sine at the same peak level.</p>
+<p>A sine wave sounds pure and smooth because it holds one frequency. A square wave at the same pitch sounds hollow and buzzy. It adds odd harmonics at 3, 5 and 7 times the pitch, with 1/3, 1/5 and 1/7 of the fundamental's amplitude. At the same peak level, it's also about 3 dB louder.</p>
+<h2 id="what-sine-square-triangle-and-sawtooth-waves-sound-like">What sine, square, triangle and sawtooth waves sound like</h2>
+<p>Every steady tone has a pitch and a timbre. The pitch comes from the fundamental frequency. The timbre comes from the harmonics on top, whole-number multiples like 440 Hz and 660 Hz above a 220 Hz tone.</p>
+<p>Any repeating wave can be written as a sum of sines like this (that's a Fourier series). So the four classic shapes are four recipes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Waveform</th>
+<th>Harmonics</th>
+<th>Level of harmonic n</th>
+<th>How it sounds</th>
+<th>RMS at equal peak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sine</td>
+<td>none</td>
+<td>only the fundamental</td>
+<td>pure and plain, like a tuning fork</td>
+<td>0.707</td>
+</tr>
+<tr>
+<td>Triangle</td>
+<td>odd only</td>
+<td>1/n²</td>
+<td>soft, a sine with a slight edge</td>
+<td>0.577</td>
+</tr>
+<tr>
+<td>Square</td>
+<td>odd only</td>
+<td>1/n</td>
+<td>hollow and reedy</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>Sawtooth</td>
+<td>all</td>
+<td>1/n</td>
+<td>bright and harsh</td>
+<td>0.577</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 220 Hz sine wave (the A below middle C) puts all of its energy at 220 Hz. A square wave at the same pitch adds 660, 1,100 and 1,540 Hz, plus every other odd multiple, at 1/3, 1/5 and 1/7 of the fundamental's amplitude. In decibels that's -9.5, -14.0 and -16.9 dB. The missing even harmonics give the square its hollow, reedy color. A triangle has the same odd harmonics, but they fall off as 1/n². Its 3rd sits at -19.1 dB and its 5th at -28.0 dB, so it sounds like a sine with a slight edge. A sawtooth keeps every harmonic, even and odd, at 1/n, with the 2nd at -6.0 dB. That makes it the brightest and buzziest of the four. Below 20,000 Hz, a 220 Hz sawtooth has 90 components and a square has 45, counting the fundamental.</p>
+<p>Pure sines are also the usual raw material for binaural beats, with one tone in each ear at slightly different frequencies. If that's where you're headed, see <a href="/blog/how-to-make-binaural-beats/">how to make binaural beats</a>.</p>
+<h3 id="pulse-waves-the-fifth-shape">Pulse waves, the fifth shape</h3>
+<p>A pulse wave is a square with uneven halves, and its duty cycle is the share of each cycle spent "up." A harmonic disappears whenever its number times the duty cycle is a whole number.</p>
+<p>At 50% (a square) that removes every even harmonic. At 25%, only every 4th harmonic vanishes (4, 8, 12 and so on), while the 2nd comes back at -3.0 dB and the 3rd sits at -9.5 dB.</p>
+<p>Rectangular waves like these are often described as thin or nasal. The NES game console's two pulse channels offer 12.5%, 25%, 50% and 75%.</p>
+<h2 id="see-the-difference-spectra-of-one-220-hz-tone">See the difference: spectra of one 220 Hz tone</h2>
+<p>Below is the same 220 Hz tone in all four shapes, computed in Python at equal peak level. On the right, the sine is one line, the triangle and square are ladders of odd lines, and the sawtooth fills every rung.</p>
+<p><img alt="Computed illustration of the waveforms and spectra of a 220 Hz sine, triangle, square and sawtooth wave, where the sine has one line, the triangle and square have odd harmonics and the sawtooth has all harmonics" src="/blog/sine-vs-square-wave-sound/sine-square-triangle-saw-spectra.webp" width="1200" height="1040" loading="lazy" decoding="async"></p>
+<p><em>Computed illustration, not an app screenshot. Band-limited waveforms, equal peak level.</em></p>
+<p>The square's harmonics stay tall far up the range, while the triangle's sink fast; by 2,000 Hz they're under -38 dB. The small ripples at the square's and sawtooth's corners come from stopping the sum of harmonics at 20 kHz. That overshoot is known as the Gibbs phenomenon.</p>
+<p>The spectrogram below plays the same tone over time, switching shape every 2 seconds at matched RMS level. Brighter lines mean stronger harmonics.</p>
+<p><img alt="Computed spectrogram of a 220 Hz tone switching from sine to triangle to square to sawtooth every 2 seconds, with more harmonic lines appearing at each step" src="/blog/sine-vs-square-wave-sound/220-hz-waveform-spectrogram.webp" width="1200" height="620" loading="lazy" decoding="async"></p>
+<p><em>Computed illustration, not an app screenshot. Band-limited waveforms, matched RMS level.</em></p>
+<p>The gaps between the square's lines are its missing even harmonics. Scaled to their own fundamentals, that's the only difference between square and sawtooth levels.</p>
+<h2 id="a-5-minute-listening-test-at-matched-loudness">A 5-minute listening test at matched loudness</h2>
+<p>Run this in any tone generator that lets you switch waveforms:</p>
+<ol>
+<li>Set the tone to 220 Hz, which leaves room for plenty of harmonics below 20,000 Hz.</li>
+<li>Start with a sine at a low, comfortable volume.</li>
+<li>Switch to a square. It'll probably jump in loudness, so turn it down until it seems as loud as the sine did.</li>
+<li>Flip between the two a few times. The pitch stays put; listen for the hollow buzz the square adds above it.</li>
+<li>Repeat with the triangle and the sawtooth, matching each one by ear.</li>
+<li>Run the whole thing again at 110 Hz and at 440 Hz.</li>
+</ol>
+<p>If one sound is louder, you're comparing loudness and timbre at once. Match the level, and only timbre is left.</p>
+<p>Speakers are fine for this test, since each waveform sends the same signal to both ears. Binaural beats are a different case. They need one ear per channel, which is why <a href="/blog/binaural-beats-without-headphones/">binaural beats need headphones</a>.</p>
+<h2 id="why-a-square-wave-sounds-louder-than-a-sine">Why a square wave sounds louder than a sine</h2>
+<p>At the same peak level, the square carries more energy. That's measured as RMS (root mean square), and you can work it out by hand:</p>
+<ul>
+<li>A sine with a peak of 1 has an RMS of 1/√2, about 0.707.</li>
+<li>A square with a peak of 1 sits at full level for the whole cycle, so its RMS is 1.</li>
+<li>The ratio is 1.414, and 20 × log10(1.414) ≈ 3.0 dB in the square's favor.</li>
+<li>Triangle and sawtooth both have an RMS of 1/√3, about 0.577, or 1.8 dB below the sine.</li>
+</ul>
+<p>A second, softer reason comes from the ear, which is most sensitive between 2 and 5 kHz (the dip in the ISO 226:2023 equal-loudness contours).</p>
+<p>A 220 Hz sine has nothing in that zone, while a 220 Hz square puts its 11th through 21st harmonics (2,420 to 4,620 Hz) right in it. That's probably why a square can still seem a touch louder at matched RMS.</p>
+<h2 id="make-a-square-sound-like-a-sine-with-a-low-pass-filter">Make a square sound like a sine with a low-pass filter</h2>
+<p>A low-pass filter lets low frequencies through and turns the highs down. Set one just above a square's pitch and the odd harmonics drop away until mostly the fundamental is left. That's subtractive synthesis in a single move, starting with a rich wave and carving away what you don't want.</p>
+<p><img alt="Computed illustration of a 220 Hz square wave before and after 12 dB and 24 dB per octave low-pass filters at 300 Hz, rounding into a near-sine as the harmonics drop" src="/blog/sine-vs-square-wave-sound/square-wave-low-pass-filter.webp" width="1200" height="840" loading="lazy" decoding="async"></p>
+<p><em>Computed illustration, not an app screenshot. Butterworth low-pass filters on a band-limited square.</em></p>
+<p>In my computed version, the cutoff sits at 300 Hz. A gentle 12 dB/octave filter drops the 3rd harmonic from -9.5 dB to -23.4 dB, and the fundamental loses only 1.1 dB.</p>
+<p>A steeper 24 dB/octave filter takes the 3rd harmonic down to -37.0 dB, and the waveform looks almost exactly like a sine. Sweep the cutoff back up and the buzz returns.</p>
+<p>The reverse also works on paper. Stacking sines at 3, 5 and 7 times the pitch, at 1/3, 1/5 and 1/7 of the level, builds a square. That's additive synthesis.</p>
+<h2 id="at-high-pitch-every-waveform-sounds-like-a-sine-in-theory">At high pitch, every waveform sounds like a sine (in theory)</h2>
+<p>Human hearing is usually quoted as 20 to 20,000 Hz, and the top end drops with age.</p>
+<p>A square's first harmonic above the pitch is the 3rd. Once 3 times the pitch passes 20,000 Hz, the only audible part is the fundamental, which is a sine. That happens above about 6,700 Hz (20,000 ÷ 3).</p>
+<p>For a sawtooth, the 2nd harmonic leaves the range above 10,000 Hz. Take all of this as theory, since speakers and ears add their own quirks.</p>
+<p>Digital generators also run into aliasing. At a 48 kHz sample rate, nothing above 24 kHz (the Nyquist frequency) can be stored.</p>
+<p>A generator that draws a square point by point, without band-limiting, still creates harmonics above that, and they fold back down. A 5,000 Hz square at 48 kHz has its 9th harmonic at 45,000 Hz, which folds to 3,000 Hz, below the note itself.</p>
+<p>Its 11th lands at 7,000 Hz. Neither one is a multiple of 5,000 Hz, so they can sound like thin, out-of-tune whistles riding on the tone.</p>
+<h2 id="where-youve-heard-each-waveform">Where you've heard each waveform</h2>
+<p>A tuning fork is the closest everyday sound to a pure sine, since most of its energy sits at the fundamental. The square is usually compared to a clarinet's low register. Sawtooth waves resemble bowed strings, because the bow's stick-slip motion drives the string in a sawtooth-like way.</p>
+<p>Square and sawtooth waves are standard starting points on subtractive synthesizers. In synth sound design, a sine often handles sub-bass. A square or narrow pulse covers chiptune and clarinet-like leads, and a sawtooth covers strings, brass and big pads.</p>
+<h2 id="how-frequency-generator-helps">How Frequency Generator helps</h2>
+<p>Frequency Generator, an iPhone and iPad app, can run the whole test above.</p>
+<ul>
+<li>Type 220 in the Library search and tap the pure tone that appears at the top of the results. Any frequency from 20 to 20,000 Hz works, for free.</li>
+<li>Tap Effects on the tone and use the WAVEFORM row (Sine, Square, Triangle, Saw and Pulse at 25% duty). The switch changes the tone itself.</li>
+<li>Open FILT for a low-pass filter with cutoff, slope and resonance, and try the square-to-sine trick by ear.</li>
+<li>Set the live visual to Spectrogram. It's drawn from the audio that's playing, so extra lines appear above the tone when you leave Sine.</li>
+</ul>
+<p>Two caveats come straight from the code. Square and sawtooth are generated at 80% of the sine's peak, so the waveforms aren't level-matched. Match loudness by ear.</p>
+<p>They're also drawn sample by sample, not band-limited, so they alias at high pitch. Keep comparisons between about 110 and 440 Hz.</p>
+<p>Skip the VCO for this test. It adds a second oscillator on top of the tone, so "VCO Square" is a sine plus a square.</p>
+<p>Playing two tones side by side, as separate layers, is Premium. Switching one tone's waveform is free, and the test fits in a single free 10-minute session.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="are-all-sounds-made-of-sine-waves">Are all sounds made of sine waves?</h3>
+<p>Only in a mathematical sense. Any steady, repeating sound can be described as a sum of sine waves at whole-number multiples of its pitch. That's what a Fourier series does. Acoustic instruments also add noise, attack sounds and harmonics that change over time, and noise has no single pitch at all. So the sine model works best for sustained tones.</p>
+<h3 id="do-square-sound-waves-exist-in-nature">Do square sound waves exist in nature?</h3>
+<p>Perfect squares don't, but the clarinet's low register comes close in one way. The reed nearly closes one end of the tube, so the tube favors odd harmonics. The 1st and 3rd are strong; the 2nd and 4th are weak. That odd-harmonic pattern is why the clarinet is the usual comparison for a square wave.</p>
+<h3 id="is-a-sawtooth-or-a-square-wave-brighter">Is a sawtooth or a square wave brighter?</h3>
+<p>The sawtooth. Both have harmonics that fall off at 1/n. The sawtooth keeps the even ones too, so it has about twice as many in any range, with no gaps. Under a low-pass filter, the square gets closer to a sine. Its first harmonic above the pitch is the 3rd, while the sawtooth's is the 2nd.</p>
+<h3 id="what-is-a-waveform-in-sound">What is a waveform in sound?</h3>
+<p>A waveform is the shape of a sound's pressure, or its electrical signal, plotted against time over one cycle. The shape decides which harmonics are present and how strong they are, so it sets the timbre. The number of cycles per second sets the pitch. Two waveforms at the same frequency play the same note with a different color.</p>
+<h3 id="which-pitch-is-best-for-comparing-waveforms">Which pitch is best for comparing waveforms?</h3>
+<p>Something between 110 and 440 Hz. At 220 Hz, a square still has 45 odd components below 20,000 Hz, so you hear its full character. Above about 6,700 Hz, a square's 3rd harmonic passes 20,000 Hz, so in theory it sounds like a sine. Very low pitches are harder too, since the ear loses sensitivity fast below 100 Hz.</p>
+<hr>
+<p>The quickest way to settle sine vs square is to hear one pitch in both shapes. <a href="https://apps.apple.com/app/id6758517414">Frequency &amp; Tone Generator</a> on the App Store lets you type 220 Hz and flip its WAVEFORM row from Sine to Square. Then pull a low-pass filter over the square and hear it turn back toward a sine, all on the free tier.</p>
+  </div>
+  <section class="box sources" aria-label="Sources">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://en.wikipedia.org/wiki/Square_wave_(waveform)" rel="noopener">Square wave (waveform), Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Triangle_wave" rel="noopener">Triangle wave, Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Sawtooth_wave" rel="noopener">Sawtooth wave, Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Pulse_wave" rel="noopener">Pulse wave, Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Root_mean_square" rel="noopener">Root mean square (RMS of common waveforms), Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Equal-loudness_contour" rel="noopener">Equal-loudness contour (ISO 226:2023), Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Hearing_range" rel="noopener">Hearing range, Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Aliasing" rel="noopener">Aliasing, Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Fourier_series" rel="noopener">Fourier series, Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Tuning_fork" rel="noopener">Tuning fork, Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Subtractive_synthesis" rel="noopener">Subtractive synthesis, Wikipedia</a></li>
+      <li><a href="https://newt.phys.unsw.edu.au/jw/clarinetacoustics.html" rel="noopener">Clarinet acoustics: an introduction, UNSW Music Acoustics</a></li>
+      <li><a href="https://www.nesdev.org/wiki/APU" rel="noopener">APU (NES audio processing unit), NESdev Wiki</a></li>
+      <li><a href="https://gelatoaudio.com/learn/synth-waveforms/" rel="noopener">Gelato Audio, Synth Waveforms Explained</a></li>
+    </ol>
+  </section>
+  <aside class="box author-box" aria-label="About the author">
+    <h2>Written by</h2>
+    <p class="author-name"><a href="https://apps.apple.com/us/app/frequency-tone-generator/id6758517414" rel="noopener">Oscar Berger</a></p>
+    <p class="author-role">Developer of Frequency Generator</p>
+    <p class="author-bio">Oscar Berger builds the Frequency Generator iOS app.</p>
+  </aside>
+<aside class="box app-cta" aria-label="Get the app">
+  <img class="icon" src="/assets/img/app-icon.jpg" width="64" height="64" alt="" loading="lazy" decoding="async">
+  <div>
+    <p class="title">Frequency &amp; Tone Generator</p>
+    <p class="line">Layer pure tones, binaural beats, solfeggio frequencies and colored noise on iPhone and iPad, each with its own volume. Seven free sessions, no account needed.</p>
+    <div class="actions">
+      <a class="badge" href="https://apps.apple.com/us/app/frequency-tone-generator/id6758517414" rel="noopener" aria-label="Download Frequency &amp; Tone Generator on the App Store"><img src="/assets/img/app-store-badge.svg" width="138" height="46" alt="Download on the App Store" loading="lazy" decoding="async"></a>
+      <a class="ghost" href="/start/">Build a sound in your browser →</a>
+    </div>
+  </div>
+</aside>
+
+</article>
+</main>
+<footer class="foot">
+  <div class="foot-inner">
+    <a class="logo" href="/">FREQUENCY GENERATOR</a>
+    <nav class="nav" aria-label="Footer"><a href="/blog/">Blog</a><a href="/start/">Build a sound</a><a href="https://apps.apple.com/us/app/frequency-tone-generator/id6758517414" rel="noopener">App Store</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+    <p class="fine">Frequency &amp; Tone Generator is a sound tool for relaxation and focus. It isn't a medical device, makes no diagnosis and offers no treatment. Made by an independent developer in France.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Frequency Generator
+
+> Frequency & Tone Generator ("Frequency Generator" on the Home Screen) is an iPhone and iPad app that plays pure tones, binaural beats, solfeggio frequencies and colored noise at the same time, each layer with its own volume and effects.
+
+- App Store: https://apps.apple.com/us/app/frequency-tone-generator/id6758517414
+- 206 sounds, filed by state: Focus, Calm, Rest, Recovery, Energy, Body.
+- Any frequency from 20 to 20,000 Hz can be typed in the Library search and played as a pure tone.
+- Binaural beats: beat 0.1 to 50 Hz, carrier 80 to 500 Hz. Headphones are needed for binaural beats.
+- 12 effects on every tone (filter, oscillator, harmonics, LFO, flanger, reverb, delay, chorus, envelope, arpeggiator and more).
+- Seven free sessions of 10 minutes, one layer each, with no account and no ads. Premium unlocks every sound and unlimited layers.
+- It is a sound tool for relaxation and focus. It is not a medical device, makes no diagnosis and offers no treatment.
+
+## Pages
+
+- [Home](https://frequencytonegenerator.com/): what the app does, with a short FAQ
+- [Build a sound in your browser](https://frequencytonegenerator.com/start/): a two-minute sound builder, each answer adds a layer you can hear
+- [Blog](https://frequencytonegenerator.com/blog/): articles about tones, frequencies and sound
+- [Privacy Policy](https://frequencytonegenerator.com/privacy/)
+- [Terms of Use](https://frequencytonegenerator.com/terms/)
+
+## Blog
+
+- [Sine vs Square Wave Sound: What You Hear and Why](https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/): Sine vs square wave sound, shown with computed spectra of one 220 Hz tone: why a square sounds hollow and louder, plus triangle, saw and a filter trick.
+- [How to Make Binaural Beats on iPhone or in Audacity](https://frequencytonegenerator.com/blog/how-to-make-binaural-beats/): How to make binaural beats: two sine tones, one per ear. Free steps for iPhone and Audacity, with frequency pairs and a 30-second check.
+- [Do Binaural Beats Work Without Headphones? 8 Setups](https://frequencytonegenerator.com/blog/binaural-beats-without-headphones/): No, binaural beats don't work without headphones: speakers turn them into an acoustic beat. See what one earbud, AirPods and bone conduction do.

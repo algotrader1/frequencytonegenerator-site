@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://frequencytonegenerator.com/blog/sine-vs-square-wave-sound/">
 <link rel="icon" href="/assets/img/app-icon.jpg">
 <link rel="apple-touch-icon" href="/assets/img/app-icon.jpg">
-<link rel="stylesheet" href="/assets/site.css?v=66a8f603a8">
+<link rel="stylesheet" href="/assets/site.css?v=652eadeecb">
 <meta property="og:site_name" content="Frequency Generator">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
@@ -99,12 +99,10 @@
 <p>Rectangular waves like these are often described as thin or nasal. The NES game console's two pulse channels offer 12.5%, 25%, 50% and 75%.</p>
 <h2 id="see-the-difference-spectra-of-one-220-hz-tone">See the difference: spectra of one 220 Hz tone</h2>
 <p>Below is the same 220 Hz tone in all four shapes, computed in Python at equal peak level. On the right, the sine is one line, the triangle and square are ladders of odd lines, and the sawtooth fills every rung.</p>
-<p><img alt="Computed illustration of the waveforms and spectra of a 220 Hz sine, triangle, square and sawtooth wave, where the sine has one line, the triangle and square have odd harmonics and the sawtooth has all harmonics" src="/blog/sine-vs-square-wave-sound/sine-square-triangle-saw-spectra.webp" width="1200" height="1040" loading="lazy" decoding="async"></p>
-<p><em>Computed illustration, not an app screenshot. Band-limited waveforms, equal peak level.</em></p>
+<figure><a href="/blog/sine-vs-square-wave-sound/sine-square-triangle-saw-spectra.webp"><img alt="Computed illustration of the waveforms and spectra of a 220 Hz sine, triangle, square and sawtooth wave, where the sine has one line, the triangle and square have odd harmonics and the sawtooth has all harmonics" src="/blog/sine-vs-square-wave-sound/sine-square-triangle-saw-spectra.webp" width="1200" height="1040" loading="lazy" decoding="async"></a><figcaption>Computed illustration, not an app screenshot. Band-limited waveforms, equal peak level.</figcaption></figure>
 <p>The square's harmonics stay tall far up the range, while the triangle's sink fast; by 2,000 Hz they're under -38 dB. The small ripples at the square's and sawtooth's corners come from stopping the sum of harmonics at 20 kHz. That overshoot is known as the Gibbs phenomenon.</p>
 <p>The spectrogram below plays the same tone over time, switching shape every 2 seconds at matched RMS level. Brighter lines mean stronger harmonics.</p>
-<p><img alt="Computed spectrogram of a 220 Hz tone switching from sine to triangle to square to sawtooth every 2 seconds, with more harmonic lines appearing at each step" src="/blog/sine-vs-square-wave-sound/220-hz-waveform-spectrogram.webp" width="1200" height="620" loading="lazy" decoding="async"></p>
-<p><em>Computed illustration, not an app screenshot. Band-limited waveforms, matched RMS level.</em></p>
+<figure><a href="/blog/sine-vs-square-wave-sound/220-hz-waveform-spectrogram.webp"><img alt="Computed spectrogram of a 220 Hz tone switching from sine to triangle to square to sawtooth every 2 seconds, with more harmonic lines appearing at each step" src="/blog/sine-vs-square-wave-sound/220-hz-waveform-spectrogram.webp" width="1200" height="620" loading="lazy" decoding="async"></a><figcaption>Computed illustration, not an app screenshot. Band-limited waveforms, matched RMS level.</figcaption></figure>
 <p>The gaps between the square's lines are its missing even harmonics. Scaled to their own fundamentals, that's the only difference between square and sawtooth levels.</p>
 <h2 id="a-5-minute-listening-test-at-matched-loudness">A 5-minute listening test at matched loudness</h2>
 <p>Run this in any tone generator that lets you switch waveforms:</p>
@@ -130,8 +128,7 @@
 <p>A 220 Hz sine has nothing in that zone, while a 220 Hz square puts its 11th through 21st harmonics (2,420 to 4,620 Hz) right in it. That's probably why a square can still seem a touch louder at matched RMS.</p>
 <h2 id="make-a-square-sound-like-a-sine-with-a-low-pass-filter">Make a square sound like a sine with a low-pass filter</h2>
 <p>A low-pass filter lets low frequencies through and turns the highs down. Set one just above a square's pitch and the odd harmonics drop away until mostly the fundamental is left. That's subtractive synthesis in a single move, starting with a rich wave and carving away what you don't want.</p>
-<p><img alt="Computed illustration of a 220 Hz square wave before and after 12 dB and 24 dB per octave low-pass filters at 300 Hz, rounding into a near-sine as the harmonics drop" src="/blog/sine-vs-square-wave-sound/square-wave-low-pass-filter.webp" width="1200" height="840" loading="lazy" decoding="async"></p>
-<p><em>Computed illustration, not an app screenshot. Butterworth low-pass filters on a band-limited square.</em></p>
+<figure><a href="/blog/sine-vs-square-wave-sound/square-wave-low-pass-filter.webp"><img alt="Computed illustration of a 220 Hz square wave before and after 12 dB and 24 dB per octave low-pass filters at 300 Hz, rounding into a near-sine as the harmonics drop" src="/blog/sine-vs-square-wave-sound/square-wave-low-pass-filter.webp" width="1200" height="840" loading="lazy" decoding="async"></a><figcaption>Computed illustration, not an app screenshot. Butterworth low-pass filters on a band-limited square.</figcaption></figure>
 <p>In my computed version, the cutoff sits at 300 Hz. A gentle 12 dB/octave filter drops the 3rd harmonic from -9.5 dB to -23.4 dB, and the fundamental loses only 1.1 dB.</p>
 <p>A steeper 24 dB/octave filter takes the 3rd harmonic down to -37.0 dB, and the waveform looks almost exactly like a sine. Sweep the cutoff back up and the buzz returns.</p>
 <p>The reverse also works on paper. Stacking sines at 3, 5 and 7 times the pitch, at 1/3, 1/5 and 1/7 of the level, builds a square. That's additive synthesis.</p>

@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://frequencytonegenerator.com/blog/how-to-make-binaural-beats/">
 <link rel="icon" href="/assets/img/app-icon.jpg">
 <link rel="apple-touch-icon" href="/assets/img/app-icon.jpg">
-<link rel="stylesheet" href="/assets/site.css?v=66a8f603a8">
+<link rel="stylesheet" href="/assets/site.css?v=652eadeecb">
 <meta property="og:site_name" content="Frequency Generator">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
@@ -49,8 +49,7 @@
 <p><strong>Quick answer:</strong> To make binaural beats, play one sine tone in your left ear and a slightly different sine tone in your right ear, for example 200 Hz and 210 Hz. The difference, 10 Hz, is the beat. Keep both tones under about 1,000 Hz, keep the file in stereo and listen on headphones.</p>
 <h2 id="what-a-binaural-beat-is-and-what-you-need">What a binaural beat is, and what you need</h2>
 <p>A binaural beat appears when each ear gets its own steady tone and the two tones differ by a few hertz. Play 200 Hz in the left ear and 210 Hz in the right, and the sound seems to wobble 10 times a second, even though neither channel changes in level. Your auditory system builds the wobble from the two signals. That's why the tones are usually played on headphones, so each ear hears only its own frequency, as a 2023 PLOS ONE review by Ingendoh and colleagues points out. The same review places the effect at differences of about 1 to 30 Hz, with both tones under about 1,000 Hz. In Perrott and Nelson's 1969 study, listeners detected beats most often with tones at 500 Hz. Detection fell as the tones rose toward 1,500 Hz, and above that there was no reliable pattern. Mix both tones into one channel and you get an ordinary acoustic beat instead.</p>
-<p><img alt="A 200 Hz sine in the left channel and a 210 Hz sine in the right, both steady, and below them the two mixed into one channel, swelling 10 times a second" src="/blog/how-to-make-binaural-beats/binaural-two-tones.webp" width="1200" height="780" loading="lazy" decoding="async"></p>
-<p><em>Illustration computed from the math, not an app screenshot. Each channel keeps a steady level. The level only swells when both tones share one channel (bottom row), which is an acoustic beat.</em></p>
+<figure><a href="/blog/how-to-make-binaural-beats/binaural-two-tones.webp"><img alt="A 200 Hz sine in the left channel and a 210 Hz sine in the right, both steady, and below them the two mixed into one channel, swelling 10 times a second" src="/blog/how-to-make-binaural-beats/binaural-two-tones.webp" width="1200" height="780" loading="lazy" decoding="async"></a><figcaption>Illustration computed from the math, not an app screenshot. Each channel keeps a steady level. The level only swells when both tones share one channel (bottom row), which is an acoustic beat.</figcaption></figure>
 <p>Stick to sine waves. A square wave adds harmonics at 3, 5 and 7 times its pitch. Each pair of harmonics then makes its own difference: 30, 50 and 70 Hz for a 200/210 Hz pair. For what those harmonics do to a tone, see <a href="/blog/sine-vs-square-wave-sound/">how sine and square waves sound</a>.</p>
 <h2 id="how-to-make-binaural-beats-on-iphone-free">How to make binaural beats on iPhone (free)</h2>
 <p>Frequency Generator has a Binaural tab built for this. It's free, and two sliders set the two numbers that matter.</p>
@@ -61,8 +60,7 @@
 <li>Drag <strong>BEAT</strong> to the difference you want, anywhere from 0.1 to 50 Hz.</li>
 <li>Tap <strong>More options</strong> and drag <strong>CARRIER</strong>, from 80 to 500 Hz.</li>
 </ol>
-<p><img src="/assets/img/screen-library.webp" alt="Frequency Generator Library screen with the Player, Binaural, Programs, Library and History tabs at the bottom" width="300" height="652" loading="lazy" decoding="async"></p>
-<p><em>App Store screenshot of Frequency Generator. Binaural is the second tab in the bottom bar.</em></p>
+<figure><a href="/assets/img/screen-library.webp"><img src="/assets/img/screen-library.webp" alt="Frequency Generator Library screen with the Player, Binaural, Programs, Library and History tabs at the bottom" width="300" height="652" loading="lazy" decoding="async"></a><figcaption>App Store screenshot of Frequency Generator. Binaural is the second tab in the bottom bar.</figcaption></figure>
 <p>In the app, the carrier is the midpoint between the two tones. A 200 Hz carrier with a 10 Hz beat plays 195 Hz in your left ear and 205 Hz in your right. BEAT moves the right tone only, so set BEAT first and CARRIER last. CARRIER moves both tones together and keeps the beat the same.</p>
 <p>The app doesn't add effects to binaural sounds, so the two tones stay clean sines. To put noise under the beat, add a binaural preset and a noise as layers in the Player. Playing two or more sounds at once there is a Premium feature.</p>
 <h2 id="how-to-make-binaural-beats-in-audacity">How to make binaural beats in Audacity</h2>
@@ -133,8 +131,7 @@
 <h2 id="make-it-loop-without-a-click">Make it loop without a click</h2>
 <p>If you loop a short clip in a player, or write the sound in code, the loop has to hold a whole number of cycles of each tone. If it doesn't, the wave jumps where the end meets the start, and you hear a click once per loop.</p>
 <p>The math is one multiplication. 200 Hz for 10 seconds is 2,000 cycles, so the end lines up with the start. 136.13 Hz for 10 seconds is 1,361.3 cycles, so the last cycle stops 30% of the way through and the wave snaps back to the start. Whole-number frequencies with whole-second lengths are always safe.</p>
-<p><img alt="A 200 Hz sine running smoothly across a loop point, and a 136.13 Hz sine jumping from near its peak back to zero there" src="/blog/how-to-make-binaural-beats/loop-seam.webp" width="1200" height="700" loading="lazy" decoding="async"></p>
-<p><em>Illustration computed from the math: the last 12 ms of a 10-second loop and the first 12 ms of the next pass. With 1,361.3 cycles, the wave jumps at the seam.</em></p>
+<figure><a href="/blog/how-to-make-binaural-beats/loop-seam.webp"><img alt="A 200 Hz sine running smoothly across a loop point, and a 136.13 Hz sine jumping from near its peak back to zero there" src="/blog/how-to-make-binaural-beats/loop-seam.webp" width="1200" height="700" loading="lazy" decoding="async"></a><figcaption>Illustration computed from the math: the last 12 ms of a 10-second loop and the first 12 ms of the next pass. With 1,361.3 cycles, the wave jumps at the seam.</figcaption></figure>
 <p>Frequency Generator's tone engine plays a buffer of up to 120 seconds on a loop, so I round each frequency to fit a whole number of cycles in it. On a 120-second buffer, that moves the pitch by at most 1/240 Hz, about 0.004 Hz.</p>
 <p>Binaural layers in the Player get the same rounding on each ear. The Binaural tab avoids the problem another way: it computes every sample live from a running phase, so there's no loop point at all.</p>
 <p>One more lesson from the same code: keep the phase in 64-bit numbers. An earlier version used 32-bit floats over a 2-minute buffer. As the phase grew, it lost precision and the beat drifted. The code now keeps the phase in 64-bit and wraps it back after each cycle.</p>

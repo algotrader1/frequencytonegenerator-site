@@ -1,4 +1,4 @@
-Kyma web — third-party software
+Frequency Generator website — third-party software
 
 lamejs (MP3 encoder), via @breezystack/lamejs 1.2.7
 https://github.com/zhuker/lamejs — https://www.npmjs.com/package/@breezystack/lamejs
